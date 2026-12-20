@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Cache Cleaner</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <span class="logo-dot" id="statusDot"></span>
+        <div>
+          <h1 class="title">Auto Cache Cleaner</h1>
+          <p class="subtitle" id="statusText">Monitoring cache...</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="refreshBtn" title="Scan cache now" aria-label="Scan cache now">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Simple Notification Message Banner -->
+    <div class="notice-banner hidden" id="noticeBanner" role="alert">
+      <div class="notice-icon">✓</div>
+      <div class="notice-body">
+        <div class="notice-title" id="noticeTitle">Cache Deleted</div>
+        <div class="notice-msg" id="noticeMsg">1.00 GB cache deleted automatically.</div>
+      </div>
+      <button class="notice-close" id="noticeCloseBtn" title="Dismiss" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- Hero Cache Meter & Primary Action Button -->
+    <section class="card hero-card">
+      <div class="meter-header">
+        <span class="meter-label">Current Premiere Cache</span>
+        <span class="meter-files" id="totalFilesText">0 files</span>
+      </div>
+      <div class="meter-value-row">
+        <span class="meter-value" id="totalSizeText">0 MB</span>
+        <span class="meter-limit" id="thresholdLabel">/ 1.00 GB limit</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+      <div class="largest-file-row" id="largestFileRow">
+        Largest cleanable file: <span id="largestFileText">0 B</span>
+      </div>
+      <div class="protected-row hidden" id="protectedRow">
+        Protected (open timeline audio): <span id="protectedText">0 B</span>
+      </div>
+
+      <button class="primary-btn" id="cleanNowBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+        </svg>
+        <span id="cleanNowBtnText">Delete All Cache Now</span>
+      </button>
+    </section>
+
+    <!-- Auto-Clean Settings -->
+    <section class="card">
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Auto-Delete at Limit</div>
+          <div class="setting-desc">Deletes all cache automatically when cache reaches limit (any number of days)</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoCleanToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row compact">
+        <span class="setting-title">Auto-Delete Limit</span>
+        <select id="thresholdSelect" class="select-input">
+          <option value="512">512 MB</option>
+          <option value="1024" selected>1 GB (Default)</option>
+          <option value="2048">2 GB</option>
+          <option value="5120">5 GB</option>
+        </select>
+      </div>
+
+      <div class="setting-row compact">
+        <div class="setting-info">
+          <div class="setting-title">Keep Open Timeline Audio &amp; Waveforms</div>
+          <div class="setting-desc">Protects active project .pek waveforms &amp; .cfa audio while editing</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="protectAudioToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row compact">
+        <div class="setting-info">
+          <div class="setting-title">Popup Message on Delete</div>
+          <div class="setting-desc">Premiere alert + Windows notification</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="notifyToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Watched Cache Folders -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-title">Cache Folders</span>
+        <button class="small-btn" id="addFolderBtn">+ Add Folder</button>
+      </div>
+      <div class="folder-list" id="folderList"></div>
+    </section>
+
+    <!-- Recent Clean History -->
+    <section class="card">
+      <div class="section-header">
+        <span class="section-title">Clean History</span>
+        <button class="link-btn" id="clearHistoryBtn">Clear</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="empty-state">No cache deletions recorded yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
